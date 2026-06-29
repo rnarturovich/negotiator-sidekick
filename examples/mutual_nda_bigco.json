@@ -1,0 +1,94 @@
+{
+  "_archetype": "Startup founder reviewing 'mutual' NDA from large enterprise prospect",
+  "_user_role_context": "Founder reviewing pre-meeting NDA before sharing product details with potential enterprise customer",
+  "input_summary": "An 8-page 'mutual' NDA from a Fortune 500 company before a product evaluation call. Key terms: (1) defines 'confidential information' as anything 'reasonably understood to be confidential' (no marking requirement), (2) confidentiality obligations last 7 years, (3) you cannot solicit any of their employees for 24 months after NDA execution, (4) any 'derivative work' or 'insights' you develop using the confidential information is theirs, (5) 'mutual' but their confidential disclosures are presumed broader than yours, (6) governing law: their home state (not yours), exclusive jurisdiction in their county courts, (7) injunctive relief available to them without bond, (8) you indemnify them for any breach by you or your representatives, no reciprocal indemnification.",
+  "output": {
+    "contract_type": "nda",
+    "user_role": "founder",
+    "summary": "An 8-page 'mutual' NDA from an enterprise prospect for a pre-evaluation conversation. Despite being labeled mutual, the structure is heavily asymmetric: broad and undefined confidential information on their side, narrower obligations on yours; longer survival, broader IP creep, and one-sided remedies all favor the bigger party. Standard enterprise template designed to lock down vendor IP and prevent solicitation under the guise of pre-meeting confidentiality.",
+    "red_flags": [
+      {
+        "clause": "Section 3 — Derivative Work & Insights",
+        "issue": "Any 'derivative work' or 'insights' you develop using their confidential information becomes their property.",
+        "why_it_matters": "This is the most dangerous clause in any enterprise NDA. If they share their product roadmap with you and you have an idea for your own product roadmap influenced by that conversation, it's arguably theirs. For a startup, this can effectively prevent you from ever shipping a feature in adjacent space without IP exposure. The 'insights' language is the IP-theft variant of enterprise NDAs.",
+        "estimated_cost": 50000,
+        "counter_position": "On Section 3 — let's strike the 'derivative work and insights' language entirely. The standard NDA structure is: confidential information stays confidential. Independently developed ideas remain ours, even if our thinking is informed by general industry context from this conversation. Otherwise we can't even continue building our own roadmap.",
+        "fallback_position": "Carve out: any independently developed work remains ours. Use of confidential information in deliverables to other parties is restricted, but our own product development is not their IP."
+      },
+      {
+        "clause": "Section 1 — Definition of Confidential Information",
+        "issue": "'Confidential information' is anything 'reasonably understood to be confidential' — no marking, no documentation requirement.",
+        "why_it_matters": "Without a marking requirement, anything said in any meeting becomes potentially confidential. Three years from now, they can claim a casual comment was confidential and accuse you of breach. The marking requirement exists in standard NDAs precisely to prevent this — it forces them to designate what's actually confidential.",
+        "estimated_cost": 15000,
+        "counter_position": "Section 1 — can we add a marking requirement? Confidential information should be either (a) marked confidential in writing, or (b) if oral, confirmed in writing within 30 days as confidential. Otherwise we have no way to know what's protected and what isn't, and we're exposed to retroactive claims.",
+        "fallback_position": "Reasonably-understood standard is acceptable IF survival period drops to 2 years AND the carve-out for independently known/developed information is broad."
+      },
+      {
+        "clause": "Section 5 — Non-Solicitation (24 months)",
+        "issue": "You cannot solicit any of their employees for 24 months after NDA execution.",
+        "why_it_matters": "Two years is excessive for a pre-evaluation NDA. For a startup, every senior hire matters. If you talk to a brilliant engineer at this company in the lobby and later want to recruit them, you're locked out for 24 months. This clause is here to prevent talent poaching disguised as confidentiality protection.",
+        "estimated_cost": 20000,
+        "counter_position": "Section 5 — 24 months of non-solicitation is too long for a pre-evaluation NDA. Standard is 12 months. Can we also add the standard carve-out: general advertising (job postings, recruiter outreach to a general audience) doesn't count as solicitation? Otherwise we can't even post jobs publicly without exposure.",
+        "fallback_position": "12 months, with general advertising carve-out and the standard 'employees who reach out to you on their own initiative' exception."
+      },
+      {
+        "clause": "Section 7 — Governing Law & Jurisdiction",
+        "issue": "Governing law is their state; exclusive jurisdiction in their county courts.",
+        "why_it_matters": "If they sue you for breach, you defend in their backyard. Legal costs in a hostile jurisdiction can run $50-200k for an NDA dispute. For a startup, this is the difference between settling under duress and being able to fight. The 'exclusive jurisdiction' part is the giveaway — they want you to litigate where they're comfortable.",
+        "estimated_cost": 25000,
+        "counter_position": "Section 7 — given this is a pre-evaluation NDA before any commercial relationship, can we make this neutral? Either delete the jurisdiction clause entirely, or use the home jurisdiction of the defending party. Litigating in [their state] would be cost-prohibitive for us at this stage of the relationship.",
+        "fallback_position": "Delaware or New York governing law (neutral), each party defends in their home jurisdiction."
+      },
+      {
+        "clause": "Section 9 — Asymmetric Indemnification",
+        "issue": "You indemnify them for breach by you or your reps. No reciprocal obligation on their side.",
+        "why_it_matters": "This makes 'mutual' a misnomer. If your contractor accidentally shares something, you owe them legal fees and damages. If their employee accidentally shares your IP, they owe you nothing. For a startup with limited insurance and contractors, this exposure is real.",
+        "estimated_cost": 8000,
+        "counter_position": "Section 9 needs to be mutual. The NDA is called 'mutual' but the indemnification is one-way. Let's either make it reciprocal (each party indemnifies the other for breach), or remove indemnification entirely and rely on the injunctive relief mechanism.",
+        "fallback_position": "Mutual indemnification, capped at $50k per side, with carve-out for intentional misconduct only."
+      }
+    ],
+    "yellow_flags": [
+      {
+        "clause": "Section 4 — 7-Year Survival",
+        "issue": "Confidentiality obligations last 7 years post-NDA execution.",
+        "why_it_matters": "Industry standard for pre-evaluation NDAs is 2-3 years. 7 years is the period typically used for actual commercial agreements with real disclosure. For a meeting that hasn't happened yet, 7 years is overkill.",
+        "estimated_cost": 5000,
+        "counter_position": "Section 4 — can we drop the survival period to 3 years? Seven years is typical for executed commercial agreements; this is a pre-meeting NDA. Three years protects everything that needs protection and isn't punitively long.",
+        "fallback_position": "5 years, with explicit endpoint date (not 'from last disclosure' — that creates indefinite tail)."
+      },
+      {
+        "clause": "Section 8 — Injunctive Relief Without Bond",
+        "issue": "They can get an injunction against you without posting a bond.",
+        "why_it_matters": "A bond requirement is the standard procedural protection against frivolous injunctions. Removing it lowers their cost of filing for an injunction — they can use the threat tactically. For startups, an injunction at the wrong time can kill a fundraise.",
+        "estimated_cost": 3000,
+        "counter_position": "Section 8 — can the injunctive relief language be made mutual, and can we keep the standard bond requirement? Removing the bond removes a useful procedural check on frivolous claims.",
+        "fallback_position": "Mutual injunctive relief, bond at court's discretion (standard)."
+      }
+    ],
+    "green": [
+      "Section 2 — Carve-outs for publicly available information and information independently developed are present and reasonable.",
+      "Section 6 — Permitted disclosures to legal/financial advisors are properly handled.",
+      "Section 10 — Notice provisions are standard and workable."
+    ],
+    "market_context": "For a pre-evaluation 'mutual' NDA before a single discovery call, this is firmly on the aggressive end of enterprise templates. Standard pre-meeting NDAs at this stage: 2-3 year survival, no derivative-work language, mutual non-solicitation at 12 months max, neutral or no jurisdiction clause, mutual indemnification (or none). Enterprise legal teams routinely send this kind of template knowing 60-70% of startups will sign without review. You're not the average startup; push back. Worst case they say no and you walk away from a bad-fit customer relationship before sinking weeks into evaluation.",
+    "walk_away_triggers": [
+      "If they refuse to strike the 'derivative work and insights' language — walk. This is the existential clause; no enterprise relationship is worth signing away your roadmap IP rights.",
+      "If they keep both the asymmetric indemnification AND the non-mutual jurisdiction clause — walk. Either alone is recoverable; both together means the NDA is structured to extract value from you, not to facilitate the meeting.",
+      "If they refuse to add a marking requirement AND keep the 7-year survival — walk. You'd be exposed to retroactive claims for 7 years.",
+      "If they push back on any of these with 'this is our standard NDA, we don't modify it' — walk. That answer is a tell about how the commercial relationship would go. Any large enterprise that can't redline its own NDA template for a startup vendor is signaling that you'd be their lowest priority customer."
+    ],
+    "estimated_money_on_table": {
+      "total_usd": 126000,
+      "low_estimate": 60000,
+      "high_estimate": 200000,
+      "currency": "USD",
+      "note": "Dominated by derivative-work IP exposure ($50k baseline, much higher if you build adjacent product). Non-solicit ($20k) and jurisdictional risk ($25k) are concrete; survival/indemnification are smaller but compound."
+    },
+    "confidence": 0.93,
+    "caveats": [
+      "Operator-perspective analysis, not legal advice. For Section 3 (derivative work) specifically, run the final language by a contracts attorney — this is where startups get burned.",
+      "If they're a Fortune 500, their legal team has seen these redlines before. Don't apologize for asking. Standard practice."
+    ]
+  }
+}

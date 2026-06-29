@@ -1,0 +1,87 @@
+{
+  "_archetype": "Senior engineer evaluating offer from Series B startup",
+  "_user_role_context": "Candidate (employee side) reviewing offer letter and equity terms",
+  "input_summary": "Offer letter for Senior Software Engineer role at a Series B AI startup (~$45M raised, 80 employees). Key terms: (1) Base $185,000, (2) 35,000 options at $4.20 strike (4-year vest, 1-year cliff), (3) signing bonus $10,000 with 1-year clawback if you leave, (4) at-will employment, (5) non-compete 18 months post-departure covering 'any company developing AI products', (6) IP assignment: all inventions during employment regardless of whether company time/resources used, (7) confidentiality survives termination indefinitely, (8) mandatory arbitration with no class action, (9) annual bonus 'up to 15% at company discretion'. Last 409A valuation: $1.80/share. Last priced round: $4.20/share preferred.",
+  "output": {
+    "contract_type": "employment",
+    "user_role": "employee",
+    "summary": "Senior engineer offer from a Series B AI startup. $185k base + 35,000 options at $4.20 (matching last priced round price, which is non-standard — usually employee options strike at 409A valuation). 4-year standard vest with 1-year cliff. Several non-cash terms (non-compete, IP, arbitration) are unusually aggressive for an employee at this level and stage.",
+    "red_flags": [
+      {
+        "clause": "Option Strike Price ($4.20)",
+        "issue": "Options strike at $4.20 (last preferred price) instead of $1.80 (current 409A valuation).",
+        "why_it_matters": "Strike price of $4.20 vs 409A of $1.80 means $84,000 less intrinsic value at grant (35,000 × $2.40 spread). Industry standard for employee options is to strike at 409A — that's the entire point of the 409A process. They're either (a) using common-stock-priced-as-preferred to look generous, or (b) lowballing your equity by $84k. Either way, the spread is real money.",
+        "estimated_cost": 84000,
+        "counter_position": "On the options — can we strike at the current 409A valuation ($1.80) rather than the preferred price? Industry standard for employee grants. If the answer is no, can we increase the option count to compensate — roughly 47,000 options at $4.20 would match the intrinsic value of 35,000 at $1.80.",
+        "fallback_position": "If they refuse to lower strike, accept additional 12,000 options at the same $4.20 strike (gets you to roughly equivalent expected value)."
+      },
+      {
+        "clause": "Non-Compete (18 months, 'any company developing AI products')",
+        "issue": "18-month non-compete covering 'any company developing AI products'.",
+        "why_it_matters": "In 2026, 'any company developing AI products' is effectively every tech employer. An 18-month non-compete this broad is unenforceable in California, Washington, and several other states — but if you're in a state where it IS enforceable, you're locked out of your market for 1.5 years. Your earning potential during that period: ~$300k+. Even if unenforceable, fighting it costs $20-50k in legal fees.",
+        "estimated_cost": 50000,
+        "counter_position": "On the non-compete — 'any company developing AI products' is too broad to be meaningful in 2026. Can we either (a) remove it (if I'm in California it's unenforceable anyway), or (b) narrow to specifically named competitors and reduce to 9 months? Otherwise this clause effectively makes me unhireable in the industry I work in.",
+        "fallback_position": "6 months, limited to 3-5 specifically named direct competitors with revenue >$10M. Or paid garden leave at 100% base for the non-compete period."
+      },
+      {
+        "clause": "IP Assignment (all inventions regardless of company resources)",
+        "issue": "All inventions during employment assigned to company, even those developed on personal time without company resources.",
+        "why_it_matters": "If you write an open-source library on weekends, it's the company's property. If you build a side project, it's theirs. California Labor Code 2870 actually prohibits this kind of broad assignment for inventions developed without company resources on personal time — but the contract is trying to claim more than is enforceable. Your weekend hours have material value (industry: $20-60k/year of side-project equity).",
+        "estimated_cost": 30000,
+        "counter_position": "On the IP clause — can we add the standard California 2870 carve-out? Anything I develop on personal time without company resources or in the company's line of business should remain mine. Standard language attached. This is required by state law anyway if I'm in California.",
+        "fallback_position": "California 2870 carve-out is a hard requirement. If they refuse this, escalate to recruiter — refusing a state-law-required carve-out is a serious signal."
+      },
+      {
+        "clause": "Signing Bonus Clawback",
+        "issue": "$10,000 signing bonus with 100% clawback if you leave within 12 months.",
+        "why_it_matters": "Standard, but the clawback should be pro-rated (clawback decreases monthly), not all-or-nothing. As written, if you leave at month 11, you owe $10,000 back. Common practice is monthly proration.",
+        "estimated_cost": 5000,
+        "counter_position": "On the signing bonus clawback — can we prorate it monthly? If I leave at month 6, I'd repay 50%, not 100%. Standard for signing bonus clawbacks at this size.",
+        "fallback_position": "100% clawback at 6 months, declining to 0% over the next 6 months."
+      }
+    ],
+    "yellow_flags": [
+      {
+        "clause": "Annual Bonus 'up to 15% at company discretion'",
+        "issue": "Bonus is at company discretion with no defined targets.",
+        "why_it_matters": "'Up to 15% at discretion' means in practice the median payout is often 0-50% of the target. Without defined metrics, you have no recourse if they pay 0% in a tough year. On $185k base, the difference between target and actual is $14-28k.",
+        "estimated_cost": 14000,
+        "counter_position": "On the annual bonus — can we define it as 'targeted at 15% with payout determined by [specific criteria]'? Even 'company-wide goals plus individual performance review' is clearer than pure discretion.",
+        "fallback_position": "Add a guaranteed minimum of 50% of target in year 1 to compensate for the discretion."
+      },
+      {
+        "clause": "Confidentiality (survives indefinitely)",
+        "issue": "Confidentiality obligations survive termination indefinitely.",
+        "why_it_matters": "Industry-standard is 3-5 years for confidentiality (trade secrets can be indefinite but everything else should expire). Indefinite obligations mean you can never write a blog post, give a conference talk, or describe your work at this company without risk.",
+        "estimated_cost": 3000,
+        "counter_position": "On confidentiality — can we make it 5 years post-termination, with trade secrets exception (those can stay indefinite)? Indefinite for all confidential information is non-standard and would prevent me from describing past work in future interviews.",
+        "fallback_position": "3 years for non-trade-secret information, indefinite only for true trade secrets."
+      }
+    ],
+    "green": [
+      "Base salary ($185k) is competitive for senior engineer at Series B in this geography.",
+      "Vesting schedule (4-year, 1-year cliff) is standard and reasonable.",
+      "At-will employment is standard in the US.",
+      "Mandatory arbitration with no class action is industry-standard for tech employers — annoying but not unusual."
+    ],
+    "market_context": "For a senior engineer at Series B with $45M raised, $185k base is at market for SF/NYC, slightly above for other US tech hubs. 35,000 options is on the low end (typical: 25k-60k at this stage and seniority). The strike price issue is the standout problem — striking at preferred ($4.20) when 409A is $1.80 is either intentional lowballing or financial naivete on the company side. Either way, it's the single biggest dollar item in this negotiation. The non-compete language is aggressive in any state and unenforceable in some — push back regardless of where you live.",
+    "walk_away_triggers": [
+      "If they refuse to either lower the strike price OR add ~12,000 more options to compensate — walk. The $84k spread is too large to absorb on a single ask refusal.",
+      "If they refuse the California 2870 carve-out on IP (and you're in California, Washington, or any state with similar laws) — walk. They're either ignorant of employment law or testing how much you'll accept.",
+      "If they refuse to narrow the non-compete AND you're in a state where it's enforceable — walk. 18 months covering 'any AI company' makes you functionally unemployable in your field.",
+      "If multiple red flags get refused without serious counter-offer — walk. This is signal about how they'll treat you as an employee. The negotiation is the audition."
+    ],
+    "estimated_money_on_table": {
+      "total_usd": 186000,
+      "low_estimate": 100000,
+      "high_estimate": 250000,
+      "currency": "USD",
+      "note": "Heavily weighted by option strike spread ($84k) and non-compete exposure ($50k). High estimate assumes options actually appreciate and non-compete affects a real job change."
+    },
+    "confidence": 0.89,
+    "caveats": [
+      "Operator-perspective analysis, not legal advice. For the IP clause specifically, an employment lawyer in your state is worth $300-500 to validate enforceability.",
+      "If you're in California or Washington, several of these clauses (non-compete, broad IP) are likely unenforceable. That's a legal fact but not a negotiation strategy — they'll still try to enforce until challenged."
+    ]
+  }
+}

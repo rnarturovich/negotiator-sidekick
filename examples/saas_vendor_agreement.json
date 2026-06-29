@@ -1,0 +1,95 @@
+{
+  "_archetype": "Buyer reviewing a $48k/year SaaS subscription contract",
+  "_user_role_context": "Operations lead at a 50-person company reviewing the vendor's standard MSA before signing",
+  "input_summary": "Standard SaaS MSA from a sales-enablement vendor. Annual subscription at $48,000/year, billed annually upfront. Key terms: (1) 3-year initial term, (2) auto-renews for successive 3-year periods unless cancelled 90 days before renewal, (3) annual price increase capped at greater of 7% or CPI, (4) 99.5% uptime SLA with service credits only (no termination right), (5) you indemnify vendor for misuse of platform; vendor's liability capped at 1 month of fees, (6) data export only in proprietary format, (7) MFN clause: if vendor offers lower price to a 'comparable customer', you get notification but no automatic adjustment, (8) 'Acceptable Use' policy can be updated unilaterally with 30 days notice.",
+  "output": {
+    "contract_type": "vendor_agreement",
+    "user_role": "buyer",
+    "summary": "$48k/year SaaS subscription for sales-enablement software, 3-year term, auto-renewing for additional 3-year periods. The total contract value over the initial term is $144,000, but renewal mechanics could push this to $432,000+ over 9 years if you miss the cancellation window. Several clauses transfer commercial and operational risk to the buyer in ways that are non-standard for SaaS at this price point.",
+    "red_flags": [
+      {
+        "clause": "Section 3.1 — Term & Auto-Renewal",
+        "issue": "3-year term auto-renewing for additional 3-year periods, with 90-day cancellation window.",
+        "why_it_matters": "Miss the 90-day window by one day and you're locked in for another 36 months at $48k+/year. Most SaaS contracts at this price point are 1-year terms or 1-year auto-renewals. The 3-year structure exists to make it hard to leave.",
+        "estimated_cost": 24000,
+        "counter_position": "On Section 3.1 — can we change the auto-renewal to a 1-year term, or at minimum reduce to a 30-day cancellation window? Three years auto-renewing on a 90-day window means a single missed email costs us $144k. Not workable for a procurement process.",
+        "fallback_position": "1-year term with mutual auto-renewal opt-out, OR 3-year term with a 60-day cancellation window AND a contractually required reminder email at 120 days."
+      },
+      {
+        "clause": "Section 4.2 — Price Escalation",
+        "issue": "Annual price increase capped at greater of 7% or CPI.",
+        "why_it_matters": "Compounded over a 3-year initial term, this is up to 22% baseline increase. Over a 6-year renewal scenario, ~50%. Your $48k/year subscription could be $72k/year in year 6 with zero recourse.",
+        "estimated_cost": 18000,
+        "counter_position": "Section 4.2 — can we cap price increases at 3% annually, or tie to CPI only (no floor)? 7%/year compounds to material amounts and we have a fixed budget process.",
+        "fallback_position": "Lesser of 4% or CPI annually, with a hard cap of 12% over the initial 3-year term."
+      },
+      {
+        "clause": "Section 6.4 — Acceptable Use Updates",
+        "issue": "Vendor can unilaterally update the Acceptable Use Policy with 30 days notice; continued use = acceptance.",
+        "why_it_matters": "They can introduce new restrictions on what data you can store, what integrations you can use, or what user activity is permitted — and your only option is to comply or terminate (which you can't do mid-term without penalty). Effectively gives them unilateral right to change the deal.",
+        "estimated_cost": 5000,
+        "counter_position": "Section 6.4 — material changes to the Acceptable Use Policy that affect our ability to use the platform as currently configured should be a mutual amendment, not unilateral. Minor changes (security, compliance) we'll accept on notice; functional changes need our consent.",
+        "fallback_position": "Vendor can update AUP, but if updates materially reduce our use of the platform, we get a termination right within 60 days with prorated refund."
+      },
+      {
+        "clause": "Section 7.3 — Data Export",
+        "issue": "Data export only in vendor's proprietary format, no API access guaranteed post-termination.",
+        "why_it_matters": "When you leave, your 3 years of CRM data, contact records, and pipeline history may not be importable to any other system without expensive engineering work. This is structural lock-in. Real migration cost to a competitor: $15-30k engineering time even with the proprietary export.",
+        "estimated_cost": 12000,
+        "counter_position": "Section 7.3 — we need data export in standard formats (CSV, JSON) AND 90 days of API access post-termination to facilitate migration. Without this, switching costs become prohibitive and we can't realistically evaluate alternatives at renewal.",
+        "fallback_position": "Standard format export (CSV/JSON) at termination, even if API access stays vendor-discretion."
+      },
+      {
+        "clause": "Section 9 — Liability Cap (Vendor side only)",
+        "issue": "Vendor's total liability capped at 1 month of fees ($4,000). Your indemnification of vendor for 'misuse' is uncapped.",
+        "why_it_matters": "If their platform causes a data breach, leaks your customer info, or goes down for a week during your biggest sales push, your maximum recovery is $4,000. Meanwhile, if a user does something they later define as 'misuse', your liability is unlimited. Asymmetric by an order of magnitude.",
+        "estimated_cost": 8000,
+        "counter_position": "Section 9 — let's make this mutual. We'll accept a cap on our indemnification at 1x annual fees ($48k), and we need the same cap on your liability. The current 1-month vs. unlimited is non-standard for enterprise SaaS.",
+        "fallback_position": "Mutual cap at 1x annual fees, with carve-outs for breach of confidentiality and IP infringement on either side."
+      }
+    ],
+    "yellow_flags": [
+      {
+        "clause": "Section 5.2 — SLA",
+        "issue": "99.5% uptime SLA with service credits as sole remedy; no termination right for sustained outages.",
+        "why_it_matters": "99.5% allows 3.6 hours of downtime per month with no real recourse beyond minor credits. For sales-enablement software in active use, that's painful.",
+        "estimated_cost": 2500,
+        "counter_position": "Section 5.2 — can we add a termination right for material failure? If uptime falls below 99% in any month, or below 99.5% averaged over a quarter, we should have the right to terminate with prorated refund. Service credits don't compensate for sales we couldn't close.",
+        "fallback_position": "Termination right after 3 consecutive months below 99.5%, or 2 consecutive months below 99%."
+      },
+      {
+        "clause": "Section 10 — MFN Notification",
+        "issue": "Most-favored-nation clause is notification-only; you don't automatically get the lower price.",
+        "why_it_matters": "If they sell to your competitor at $36k/year, you find out but don't get an adjustment. Pure information, no recourse.",
+        "estimated_cost": 4000,
+        "counter_position": "Section 10 — can we make MFN automatic rather than notification-only? If a comparable customer signs at a lower per-seat rate, ours adjusts at next renewal. Otherwise the MFN clause has no commercial value.",
+        "fallback_position": "Automatic MFN at renewal only (not mid-term), with mutual definition of 'comparable customer' in writing."
+      }
+    ],
+    "green": [
+      "Section 1 — Definitions are clear and standard.",
+      "Section 8 — Confidentiality is mutual and reasonably scoped (3 years post-termination).",
+      "Section 11 — Governing law (Delaware) is standard for US SaaS vendors and not a concern.",
+      "Section 2 — Service description is specific and matches what you evaluated in the trial."
+    ],
+    "market_context": "For a $48k/year SaaS at this scale, this contract is on the aggressive end of vendor-favorable. Industry-standard SaaS MSAs at this price typically have: 1-year terms with mutual auto-renewal, annual price caps at CPI or 5%, mutual liability caps at 1x annual fees, standard-format data export rights, and SLAs with termination rights for sustained breach. The 3-year lock-in with 90-day cancellation is the single most aggressive term — it's the kind of thing only enterprise SaaS at $500k+ contracts typically gets away with, and even then only with naive buyers.",
+    "walk_away_triggers": [
+      "If they refuse both the auto-renewal change AND the liability cap symmetry — walk. You'd be locked into a 9-year worst case with no recourse if they screw up. Either fix alone is acceptable; both broken is fatal.",
+      "If they refuse data export in standard formats — walk. You're signing up for permanent lock-in with no exit. This is non-negotiable at this price point.",
+      "If they want to extend the cancellation window beyond 90 days (e.g., 'must cancel 180 days prior') — walk. Any direction beyond 90 days is bad-faith negotiating.",
+      "If the AUP unilateral update right stays but they also refuse a termination right tied to it — walk. They can change the deal on you anytime; you have no exit."
+    ],
+    "estimated_money_on_table": {
+      "total_usd": 73500,
+      "low_estimate": 45000,
+      "high_estimate": 110000,
+      "currency": "USD",
+      "note": "Weighted by auto-renewal lock-in ($24k risk) and compounding price escalation ($18k over 3 years). High estimate assumes 6-year renewal scenario."
+    },
+    "confidence": 0.91,
+    "caveats": [
+      "Operator-perspective analysis, not legal advice. For Section 7.3 (data export) and Section 9 (liability), have your legal team review the exact language during redlines.",
+      "If the vendor refuses all 5 red flags without serious negotiation, that's a signal about how they'll treat you as a customer."
+    ]
+  }
+}

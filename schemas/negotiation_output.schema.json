@@ -1,0 +1,125 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/negotiator-sidekick/schemas/negotiation_output.schema.json",
+  "title": "NegotiationOutput",
+  "description": "Structured negotiation analysis of a contract. Every red/yellow flag carries a specific counter-position the user can paste into an email, plus an estimated dollar impact.",
+  "type": "object",
+  "required": [
+    "contract_type",
+    "user_role",
+    "summary",
+    "red_flags",
+    "yellow_flags",
+    "green",
+    "market_context",
+    "walk_away_triggers",
+    "estimated_money_on_table",
+    "confidence"
+  ],
+  "properties": {
+    "contract_type": {
+      "type": "string",
+      "enum": ["client_sow", "vendor_agreement", "employment", "term_sheet", "nda", "partnership", "msa", "other"]
+    },
+    "user_role": {
+      "type": "string",
+      "enum": ["buyer", "seller", "contractor", "client", "employer", "employee", "partner", "investor", "founder"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 80,
+      "description": "3-5 line plain-English summary of what the contract does, parties, payment terms, term length."
+    },
+    "red_flags": {
+      "type": "array",
+      "description": "Clauses that materially hurt the user and have realistic room to change.",
+      "items": { "$ref": "#/definitions/flag" }
+    },
+    "yellow_flags": {
+      "type": "array",
+      "description": "Imperfect but not deal-breaking. Raised after red flags resolve.",
+      "items": { "$ref": "#/definitions/flag" },
+      "maxItems": 5
+    },
+    "green": {
+      "type": "array",
+      "description": "Clauses that are fair, normal, or favorable. Naming what NOT to fight is as valuable as what to fight.",
+      "items": { "type": "string", "minLength": 15 }
+    },
+    "market_context": {
+      "type": "string",
+      "minLength": 60,
+      "description": "2-3 sentences answering whether terms are normal for this deal type, with specific norms cited."
+    },
+    "walk_away_triggers": {
+      "type": "array",
+      "description": "Named conditions under which the user should walk away rather than sign.",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": { "type": "string", "minLength": 30 }
+    },
+    "estimated_money_on_table": {
+      "type": "object",
+      "description": "The headline number. Sum of all estimated_cost values from red and yellow flags.",
+      "required": ["total_usd", "currency"],
+      "properties": {
+        "total_usd": { "type": "number", "minimum": 0 },
+        "low_estimate": { "type": "number", "minimum": 0 },
+        "high_estimate": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "CAD", "AUD", "OTHER"] },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Honest estimate that the analysis is grounded in the document. Below 0.6 = document was partial or ambiguous."
+    },
+    "caveats": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Short notes. Always include the one-liner that this is operator-perspective analysis, not legal advice."
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "flag": {
+      "type": "object",
+      "required": ["clause", "issue", "why_it_matters", "counter_position", "fallback_position"],
+      "properties": {
+        "clause": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Exact section reference or short clause identifier."
+        },
+        "issue": {
+          "type": "string",
+          "minLength": 20,
+          "description": "What's wrong in one sentence."
+        },
+        "why_it_matters": {
+          "type": "string",
+          "minLength": 30,
+          "description": "Concrete impact: dollars, risk, lock-in."
+        },
+        "estimated_cost": {
+          "type": ["number", "null"],
+          "description": "Best-effort dollar estimate of impact over contract term. Null only when truly impossible."
+        },
+        "counter_position": {
+          "type": "string",
+          "minLength": 30,
+          "description": "Exact language the user can paste into an email, in their voice. Not legalese."
+        },
+        "fallback_position": {
+          "type": "string",
+          "minLength": 20,
+          "description": "What to accept if the hard ask gets refused."
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

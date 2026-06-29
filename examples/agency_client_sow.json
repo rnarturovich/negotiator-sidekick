@@ -1,0 +1,94 @@
+{
+  "_archetype": "Agency receiving a $45k website project SOW from a mid-market client",
+  "_user_role_context": "Agency owner / contractor reviewing client's draft SOW before signing",
+  "input_summary": "A 6-page SOW from a SaaS company for a $45,000 website redesign with these key terms: (1) Net 60 payment, (2) all work product assigned including pre-existing IP, (3) unlimited indemnification by agency, (4) client can terminate for convenience with 5 days notice and only pay for milestones already 100% delivered, (5) non-compete preventing agency from working with any company in 'adjacent industries' for 24 months post-engagement, (6) deliverables defined as 'website that achieves business goals' (no acceptance criteria), (7) two rounds of revisions per deliverable, (8) agency provides perpetual warranty against defects.",
+  "output": {
+    "contract_type": "client_sow",
+    "user_role": "contractor",
+    "summary": "$45k website redesign for a SaaS client. Six-month engagement, milestone-based delivery, Net 60 payment. The contract is unusually buyer-friendly: termination-for-convenience with weak payment protection, broad IP assignment including pre-existing work, and a 24-month non-compete covering 'adjacent industries'. Several clauses would not survive standard legal review for a contractor.",
+    "red_flags": [
+      {
+        "clause": "Section 7.2 — IP Assignment",
+        "issue": "Assigns 'all work product, including any pre-existing intellectual property used in deliverables' to the client.",
+        "why_it_matters": "Your reusable components, frameworks, and code libraries become client property. You can't use them for the next 5 clients. This single clause sterilizes your IP portfolio for everything you've ever built.",
+        "estimated_cost": 15000,
+        "counter_position": "Hey — on Section 7.2, we need to carve out our pre-existing IP. Standard for agency work. We assign deliverables to you, but we keep the rights to our underlying libraries and any general-purpose code we wrote before this engagement. Happy to send our standard IP carve-out language.",
+        "fallback_position": "If they refuse a full carve-out, accept a non-exclusive perpetual license back to your own pre-existing IP. You still own it; they use it royalty-free for this project only."
+      },
+      {
+        "clause": "Section 9.1 — Termination for Convenience",
+        "issue": "Client can terminate with 5 days notice and only owes payment for milestones that are 100% delivered as of termination date.",
+        "why_it_matters": "If you're 90% through a $15k milestone when they cancel, you eat the $13.5k. The 5-day notice doesn't even give you time to invoice work in progress. On a $45k engagement, your realistic loss exposure is $10-20k depending on timing.",
+        "estimated_cost": 12000,
+        "counter_position": "On Section 9.1, can we change 'milestones 100% delivered' to 'all work performed through termination date, billed at our standard rate'? Five days notice is fine — we just can't carry the risk of in-progress work.",
+        "fallback_position": "30 days notice + payment for in-progress work prorated by milestone completion percentage."
+      },
+      {
+        "clause": "Section 11 — Non-Compete",
+        "issue": "24-month non-compete prohibiting work with any company in 'adjacent industries' to the client.",
+        "why_it_matters": "'Adjacent industries' is undefined and could be interpreted broadly. For a $45k engagement, this could remove 30-50% of your sales pipeline for 2 years. If your typical client is in B2B SaaS and they're a B2B SaaS company, you've just locked out your entire core market.",
+        "estimated_cost": 25000,
+        "counter_position": "Section 11 is too broad for a $45k engagement. Can we either (a) remove the non-compete entirely — it's not standard for agency work at this contract size, or (b) limit it to direct competitors you name in writing, with a 6-month term? 24 months across 'adjacent industries' would functionally end my business.",
+        "fallback_position": "12 months, limited to 3-5 specifically named direct competitors, with $5k/month buyout clause."
+      },
+      {
+        "clause": "Section 8 — Indemnification",
+        "issue": "Agency indemnifies client for all claims arising from the work, no cap, including consequential damages and lost profits.",
+        "why_it_matters": "If a third party sues the client over anything related to the website (accessibility lawsuit, IP claim, GDPR complaint), you cover their full defense and damages. Single lawsuit could exceed your annual revenue. This is the most dangerous clause in the contract.",
+        "estimated_cost": 8000,
+        "counter_position": "Section 8 needs to be mutual and capped. We'll indemnify you for our gross negligence and IP infringement of code we wrote, capped at fees paid under this SOW. Standard for our industry.",
+        "fallback_position": "Cap at 2x annual fees, exclude consequential damages and lost profits, mutual indemnification."
+      },
+      {
+        "clause": "Section 4.2 — Acceptance Criteria",
+        "issue": "Deliverables are defined as 'a website that achieves the client's business goals'. No objective acceptance criteria.",
+        "why_it_matters": "Subjective acceptance = endless revision cycles. Client can claim any deliverable doesn't 'achieve business goals' and refuse to sign off, holding payment hostage. Two rounds of revisions per deliverable becomes a 'two rounds, then we declare it not approved and don't pay'.",
+        "estimated_cost": 6000,
+        "counter_position": "Section 4.2 — let's pin down acceptance to concrete criteria: deliverable accepted when (a) it matches the approved design mockups, (b) passes the QA checklist we'll attach as Exhibit B, and (c) functions correctly per the spec. Otherwise we have no way to close out milestones.",
+        "fallback_position": "Acceptance deemed automatic 10 business days after delivery unless written objection citing specific deviation from spec is received."
+      }
+    ],
+    "yellow_flags": [
+      {
+        "clause": "Section 3 — Payment Terms (Net 60)",
+        "issue": "Net 60 is slow for a small contractor.",
+        "why_it_matters": "Net 60 + monthly milestones means you might wait 90 days from work started to payment. Cashflow strain for an agency.",
+        "estimated_cost": 1500,
+        "counter_position": "Can we move to Net 30? Net 60 is tough for our size, and we typically only do Net 60 for enterprise clients with established AP processes.",
+        "fallback_position": "Net 45, with 50% upfront on contract signing."
+      },
+      {
+        "clause": "Section 12 — Perpetual Warranty",
+        "issue": "Warranty against defects has no expiration.",
+        "why_it_matters": "If a CSS bug surfaces 3 years from now, you're contractually obligated to fix it free. Not common; standard is 30-90 days post-launch.",
+        "estimated_cost": 2500,
+        "counter_position": "Section 12 — can we limit the warranty period to 90 days post-launch? Industry standard. After that, we're happy to support on a retainer or hourly basis.",
+        "fallback_position": "180-day warranty, then optional support retainer."
+      }
+    ],
+    "green": [
+      "Section 2 — Scope of Work is reasonably scoped and matches what you proposed.",
+      "Section 5 — Milestone structure (5 milestones at $9k each) is fair and matches typical agency cadence.",
+      "Section 13 — Governing law is California; reasonable if you're US-based.",
+      "Section 14 — Confidentiality is mutual and reasonable in duration (3 years post-engagement)."
+    ],
+    "market_context": "For a $45k website project, this contract is significantly more buyer-friendly than market standard. Typical SaaS-client SOWs at this size: Net 30 payment, mutual indemnification with caps, no non-compete (or 6-12 months max with named competitors), and explicit acceptance criteria. The combination of unlimited indemnification + broad IP assignment + 24-month non-compete is the kind of stack only Fortune 500 enterprises usually get away with, and only against vendors who can't push back. You're not Fortune 500's vendor; you have leverage to fix this.",
+    "walk_away_triggers": [
+      "If they refuse to cap indemnification at 1x fees AND remove the non-compete entirely — walk. Either alone is recoverable; both together is the deal cost exceeding the deal value.",
+      "If they refuse to add objective acceptance criteria — walk. You'll either work for free fixing endless 'business goals not met' complaints, or get into a payment dispute. Either way it's worse than no deal.",
+      "If they require a personal guarantee from you (currently not in the SOW but watch for it in revisions) — walk regardless of other terms.",
+      "If the non-compete moves down to 12 months but they insist on keeping 'adjacent industries' undefined — walk. Undefined exclusivity is functionally infinite."
+    ],
+    "estimated_money_on_table": {
+      "total_usd": 70000,
+      "low_estimate": 45000,
+      "high_estimate": 100000,
+      "currency": "USD",
+      "note": "Heavily weighted by the non-compete ($25k pipeline loss) and IP assignment ($15k IP value). Real range depends on how many adjacent-industry clients you'd lose over 24 months."
+    },
+    "confidence": 0.87,
+    "caveats": [
+      "Operator-perspective analysis, not legal advice — for clauses 7 (IP), 8 (indemnification), and 11 (non-compete), a 1-hour consult with a contracts attorney is worth $300-500 against a $70k risk."
+    ]
+  }
+}
